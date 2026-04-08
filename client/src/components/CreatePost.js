@@ -1,0 +1,5 @@
+'use client'; import { useState } from 'react'; import api from '@/utils/api'; import { Image as Img, X } from 'lucide-react'; export default function CreatePost({ onPostCreated }) {
+  const [c, setC] = useState(''); const [i, setI] = useState(''); const [s, setS] = useState(false); const [l, setL] = useState(false);
+  const h = async (e) => { e.preventDefault(); if (!c.trim()) return; setL(true); try { const { data } = await api.post('/posts', { content: c, image: i || null }); setC(''); setI(''); setS(false); onPostCreated(data); } finally { setL(false); } };
+  return ( <form onSubmit={h} className="bg-neutral-900 p-4 rounded-xl space-y-2"><textarea value={c} onChange={e => setC(e.target.value)} placeholder="Vibe?" className="w-full p-2 bg-black rounded" /><button type="button" onClick={() => setS(!s)}><Img /></button>{s && <input value={i} onChange={e => setI(e.target.value)} placeholder="Img URL" className="w-full p-2 bg-black rounded" />}<button type="submit" disabled={l} className="bg-purple-600 p-2 rounded w-full">Post</button></form> );
+}

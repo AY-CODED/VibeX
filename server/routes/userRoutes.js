@@ -1,0 +1,2 @@
+const express = require('express'); const router = express.Router(); const { getUserProfile, updateVibe, followUser, unfollowUser } = require('../controllers/userController'); const { protect } = require('../middleware/auth');
+router.get('/:id', getUserProfile); router.put('/vibe', protect, updateVibe); router.post('/:id/follow', protect, followUser); router.post('/:id/unfollow', protect, unfollowUser); module.exports = router;

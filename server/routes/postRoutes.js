@@ -1,2 +1,2 @@
-const express = require('express'); const router = express.Router(); const { createPost, getFeed, getUserPosts, likePost, addComment } = require('../controllers/postController'); const { protect } = require('../middleware/auth');
-router.post('/', protect, createPost); router.get('/', getFeed); router.get('/user/:id', getUserPosts); router.post('/:id/like', protect, likePost); router.post('/:id/comment', protect, addComment); module.exports = router;
+const express = require('express'); const router = express.Router(); const c = require('../controllers/postController'); const { protect } = require('../middleware/auth');
+router.post('/', protect, c.createPost); router.get('/', c.getFeed); router.get('/user/:id', c.getUserPosts); router.post('/:id/like', protect, c.likePost); router.post('/:id/comment', protect, c.addComment); module.exports = router;

@@ -1,2 +1,2 @@
-const express = require('express'); const router = express.Router(); const { signup, login, logout, getMe } = require('../controllers/authController'); const { protect } = require('../middleware/auth');
-router.post('/signup', signup); router.post('/login', login); router.post('/logout', logout); router.get('/me', protect, getMe); module.exports = router;
+const express = require('express'); const router = express.Router(); const c = require('../controllers/authController'); const { protect } = require('../middleware/auth');
+router.post('/signup', c.signup); router.post('/login', c.login); router.post('/logout', c.logout); router.get('/me', protect, c.getMe); module.exports = router;
